@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff6b6b">
+  <meta name="description" content="Invitación a la Reunión mensual de friends. ¡Te esperamos!">
+  <title>Reunión mensual de friends 🎉</title>
+  <style>
+    :root {
+      --pink: #ff4fa3;
+      --orange: #ff8a3d;
+      --yellow: #ffd84d;
+      --blue: #4ecbff;
+      --purple: #8b5cf6;
+      --ink: #30204b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Trebuchet MS", "Arial Rounded MT Bold", system-ui, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(135deg, #fff0a8 0%, #ffd3e7 48%, #c8f4ff 100%);
+      overflow-x: hidden;
+    }
+    .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+    .confetti span {
+      position: absolute; top: -20px; width: 9px; height: 15px; border-radius: 3px;
+      opacity: .85; animation: fall linear infinite;
+    }
+    @keyframes fall { to { transform: translate3d(var(--drift), 110vh, 0) rotate(760deg); } }
+    .blob { position: fixed; border-radius: 50%; filter: blur(2px); opacity: .35; z-index: -1; }
+    .blob.one { width: 260px; height: 260px; background: #ff79b7; top: 4%; left: -100px; }
+    .blob.two { width: 330px; height: 330px; background: #61d9ff; right: -130px; bottom: 4%; }
+    main { width: min(920px, calc(100% - 28px)); margin: 30px auto 44px; }
+    .ticket {
+      position: relative; overflow: hidden; border: 5px solid white; border-radius: 34px;
+      background: rgba(255,255,255,.88); box-shadow: 0 22px 65px rgba(81,42,107,.2);
+    }
+    .hero {
+      position: relative; text-align: center; padding: 52px 22px 42px;
+      color: white; background: linear-gradient(125deg, #ff579c, #ff914d 55%, #ffc83d);
+      isolation: isolate;
+    }
+    .hero:before, .hero:after {
+      content: ""; position: absolute; width: 180px; height: 180px; border: 2px dashed rgba(255,255,255,.45);
+      border-radius: 50%; z-index: -1; animation: spin 24s linear infinite;
+    }
+    .hero:before { left: -65px; top: -80px; }
+    .hero:after { right: -70px; bottom: -110px; width: 240px; height: 240px; animation-direction: reverse; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .eyebrow {
+      display: inline-block; padding: 8px 15px; border: 1px solid rgba(255,255,255,.65);
+      border-radius: 999px; background: rgba(255,255,255,.18); font-size: .78rem;
+      font-weight: 900; letter-spacing: .13em; text-transform: uppercase;
+    }
+    h1 { margin: 18px auto 10px; max-width: 720px; font-size: clamp(2.4rem, 8vw, 5.2rem); line-height: .98; letter-spacing: -.055em; text-shadow: 0 4px 0 rgba(139,49,97,.13); }
+    .subtitle { margin: 14px auto 0; max-width: 540px; font-size: clamp(1rem, 3vw, 1.25rem); font-weight: 700; }
+    .party-icons { margin-top: 22px; font-size: clamp(2rem, 7vw, 3.5rem); letter-spacing: .15em; animation: bounce 2.2s ease-in-out infinite; }
+    @keyframes bounce { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-9px) rotate(2deg); } }
+    .content { padding: 30px clamp(18px, 5vw, 48px) 38px; text-align: center; }
+    .intro { font-size: 1.12rem; line-height: 1.6; margin: 0 auto 26px; max-width: 620px; }
+    .details { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; text-align: left; }
+    .detail {
+      display: flex; gap: 13px; align-items: center; padding: 17px; border-radius: 19px;
+      background: #fff7dc; border: 2px solid #ffe8a1; min-width: 0;
+    }
+    .detail.location { grid-column: 1 / -1; background: #eafaff; border-color: #c5efff; }
+    .emoji { flex: 0 0 44px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: white; font-size: 1.55rem; box-shadow: 0 3px 10px #39234a12; }
+    .detail strong { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; opacity: .65; margin-bottom: 4px; }
+    .detail span:last-child { overflow-wrap: anywhere; font-weight: 800; line-height: 1.35; }
+    .message {
+      margin: 25px 0 22px; padding: 19px; border-radius: 20px; color: #5d3281;
+      background: #f3eaff; border: 2px dashed #c5a3f5; font-size: 1.12rem; font-weight: 900;
+    }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 50px; padding: 13px 20px; border: 0; border-radius: 999px;
+      color: white; font: inherit; font-weight: 900; text-decoration: none; cursor: pointer;
+      box-shadow: 0 6px 0 rgba(56,32,79,.13); transition: transform .18s, box-shadow .18s;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 9px 0 rgba(56,32,79,.13); }
+    .btn:active { transform: translateY(1px); box-shadow: 0 3px 0 rgba(56,32,79,.13); }
+    .maps { background: linear-gradient(110deg, #23b9d7, #3978ed); }
+    .rsvp { background: linear-gradient(110deg, #27bd83, #159caa); }
+    .footer { margin-top: 27px; font-weight: 800; color: #8a6a9d; font-size: .9rem; }
+    .balloon {
+      position: fixed; bottom: -150px; width: 54px; height: 68px; border-radius: 50% 50% 46% 46%;
+      opacity: .7; z-index: 0; animation: floatUp 17s linear infinite;
+    }
+    .balloon:before { content: ""; position: absolute; bottom: -7px; left: 22px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 9px solid currentColor; }
+    .balloon:after { content: ""; position: absolute; top: 68px; left: 27px; width: 1px; height: 90px; background: rgba(80,50,90,.35); }
+    @keyframes floatUp { to { transform: translateY(-125vh) translateX(45px) rotate(9deg); } }
+    .reveal { animation: reveal .9s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(22px) scale(.98); } to { opacity: 1; transform: none; } }
+    @media (max-width: 580px) {
+      main { width: min(100% - 16px, 520px); margin: 12px auto 24px; }
+      .ticket { border-width: 3px; border-radius: 25px; }
+      .hero { padding: 43px 16px 32px; }
+      .content { padding: 25px 15px 30px; }
+      .details { grid-template-columns: 1fr; }
+      .detail.location { grid-column: auto; }
+      .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="blob one"></div><div class="blob two"></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <div class="balloon" style="left:7%;background:#ff5ca8;color:#ff5ca8;animation-delay:-4s"></div>
+  <div class="balloon" style="left:84%;background:#4ecbff;color:#4ecbff;animation-delay:-11s;animation-duration:20s"></div>
+  <div class="balloon" style="left:48%;background:#ffd84d;color:#ffd84d;animation-delay:-7s;animation-duration:22s"></div>
+
+  <main>
+    <article class="ticket reveal">
+      <header class="hero">
+        <div class="eyebrow">✨ Estás invitado ✨</div>
+        <h1>Reunión mensual<br>de friends</h1>
+        <p class="subtitle">¡Una mañana para reunirnos, reír y pasarla increíble!</p>
+        <div class="party-icons" aria-hidden="true">🎉 🥳 🎈</div>
+      </header>
+
+      <section class="content">
+        <p class="intro">La tradición continúa y no sería lo mismo sin ti. ¡Aparta la fecha y ven con toda la buena vibra!</p>
+
+        <div class="details">
+          <div class="detail">
+            <span class="emoji" aria-hidden="true">📅</span>
+            <div><strong>Fecha</strong><span>Domingo 27 de diciembre de 2026</span></div>
+          </div>
+          <div class="detail">
+            <span class="emoji" aria-hidden="true">🕚</span>
+            <div><strong>Hora de llegada</strong><span>A partir de las 11:00 AM</span></div>
+          </div>
+          <div class="detail location">
+            <span class="emoji" aria-hidden="true">📍</span>
+            <div><strong>¿Dónde?</strong><span>Calle Valle de Bravo 310, Sector Popular, Toluca, Estado de México</span></div>
+          </div>
+        </div>
+
+        <div class="message">¡Llega con hambre, buena vibra y ganas de pasarla increíble! 💃🕺</div>
+
+        <div class="actions">
+          <a class="btn maps" target="_blank" rel="noopener noreferrer"
+             href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Valle+de+Bravo+310%2C+Sector+Popular%2C+Toluca%2C+Estado+de+M%C3%A9xico%2C+M%C3%A9xico">
+            📍 Cómo llegar
+          </a>
+          <a class="btn rsvp" target="_blank" rel="noopener noreferrer"
+             href="https://wa.me/?text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20a%20la%20Reuni%C3%B3n%20mensual%20de%20friends%20del%2027%20de%20diciembre.%20%C2%A1Nos%20vemos!">
+            💬 Confirmar por WhatsApp
+          </a>
+        </div>
+        <p class="footer">¡Qué gusto será vernos! 💛</p>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    // Confeti decorativo generado con JavaScript, sin librerías externas.
+    const confetti = document.getElementById('confetti');
+    const colors = ['#ff4fa3', '#ff8a3d', '#ffd84d', '#4ecbff', '#8b5cf6', '#37c98b'];
+    for (let i = 0; i < 48; i++) {
+      const piece = document.createElement('span');
+      piece.style.left = Math.random() * 100 + '%';
+      piece.style.background = colors[i % colors.length];
+      piece.style.animationDuration = (7 + Math.random() * 9) + 's';
+      piece.style.animationDelay = (-Math.random() * 15) + 's';
+      piece.style.setProperty('--drift', (Math.random() * 180 - 90) + 'px');
+      piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+      confetti.appendChild(piece);
+    }
+  </script>
+</body>
+</html>
